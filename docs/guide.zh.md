@@ -1,6 +1,6 @@
 # Bonk Skills 使用指引（中文）
 
-本指引说明如何在 **Cursor**（及其他支持 Agent Skills 的环境）里安装、触发和组合使用本仓库的 **bonk-skills**。
+本指引说明如何在 **Cursor**、**Claude Code**、**Codex**、**opencode** 及其他支持 Agent Skills 的环境里安装、触发和组合使用本仓库的 **bonk-skills**。
 
 ---
 
@@ -14,15 +14,29 @@ Bonk-skills 是一组 **Agent Skills**：每个技能是一个目录里的 `SKIL
 
 ## 安装
 
+每个技能的安装方式都是复制整个技能目录（包括 `SKILL.md`）到对应 agent runtime 会扫描的位置。
+
 ### 个人全局（所有项目可用）
+
+| Runtime | 个人全局安装目录 |
+|---------|------------------|
+| Cursor | `~/.cursor/skills/<name>/` |
+| Claude Code | `~/.claude/skills/<name>/` |
+| Codex | `~/.agents/skills/<name>/` |
+| opencode | `~/.config/opencode/skills/<name>/` |
 
 在仓库根目录（与顶层 `README.md` 同级、内含 `bonk-skills/` 子目录）执行：
 
 ```bash
+target="$HOME/.cursor/skills"              # Cursor
+# target="$HOME/.claude/skills"            # Claude Code
+# target="$HOME/.agents/skills"            # Codex
+# target="$HOME/.config/opencode/skills"   # opencode
+
 for d in bonk-skills/*/; do
   name=$(basename "$d")
-  mkdir -p "$HOME/.cursor/skills/$name"
-  cp "$d/SKILL.md" "$HOME/.cursor/skills/$name/SKILL.md"
+  mkdir -p "$target/$name"
+  cp -R "$d/." "$target/$name/"
 done
 ```
 
@@ -34,11 +48,18 @@ rm -rf ~/.cursor/skills/asap ~/.cursor/skills/lgtm-not
 
 ### 仅当前仓库
 
-将同上结构复制到项目内的 `.cursor/skills/`，便于团队共享同一套行为。
+将同上结构复制到对应仓库内目录，便于团队共享同一套行为：
+
+| Runtime | 仓库内安装目录 |
+|---------|----------------|
+| Cursor | `.cursor/skills/<name>/` |
+| Claude Code | `.claude/skills/<name>/` |
+| Codex | `.agents/skills/<name>/` |
+| opencode | `.opencode/skills/<name>/` |
 
 **注意：** 不要把自定义技能放到 `~/.cursor/skills-cursor/`，该路径留给 Cursor 内置技能。
 
-安装后新开一条 **Agent** 对话，或重载窗口，便于技能列表刷新。
+安装后新开一条 agent 对话，或重载窗口，便于技能列表刷新。
 
 ---
 

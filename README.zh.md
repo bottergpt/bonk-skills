@@ -92,20 +92,32 @@
 
 ## 安装
 
-每个命令对应一个目录，内含 `SKILL.md`。Cursor 从 `~/.cursor/skills/<技能名>/` 加载个人技能。
+每个命令对应一个目录，内含 `SKILL.md`。安装方式就是把每个技能目录复制到对应 agent runtime 会扫描的位置：
 
-在 **仓库根目录**（与「本文件」、`bonk-skills/` 子目录同级）执行：
+| Runtime | 个人全局安装目录 | 仓库内安装目录 |
+|---------|------------------|----------------|
+| Cursor | `~/.cursor/skills/<技能名>/` | `.cursor/skills/<技能名>/` |
+| Claude Code | `~/.claude/skills/<技能名>/` | `.claude/skills/<技能名>/` |
+| Codex | `~/.agents/skills/<技能名>/` | `.agents/skills/<技能名>/` |
+| opencode | `~/.config/opencode/skills/<技能名>/` | `.opencode/skills/<技能名>/` |
+
+在 **仓库根目录**（与「本文件」、`bonk-skills/` 子目录同级）执行；先选择目标目录：
 
 ```bash
+target="$HOME/.cursor/skills"              # Cursor
+# target="$HOME/.claude/skills"            # Claude Code
+# target="$HOME/.agents/skills"            # Codex
+# target="$HOME/.config/opencode/skills"   # opencode
+
 for d in bonk-skills/*/; do
   name=$(basename "$d")
-  mkdir -p "$HOME/.cursor/skills/$name"
-  cp "$d/SKILL.md" "$HOME/.cursor/skills/$name/SKILL.md"
+  mkdir -p "$target/$name"
+  cp -R "$d/." "$target/$name/"
 done
 ```
 
 若与已有技能 ID 冲突，可覆盖或改名。  
-**仅本仓库使用**：把同样目录结构拷到项目里的 `.cursor/skills/`。
+**仅本仓库使用**：把 `target` 改成上表里的仓库内安装目录，例如 Codex 用 `.agents/skills`。
 
 不要往 `~/.cursor/skills-cursor/` 里装自定义技能（留给 Cursor 内置）。
 

@@ -91,19 +91,31 @@ How to fire one:
 
 ## Install
 
-Each command is a folder with `SKILL.md`. Cursor loads personal skills from `~/.cursor/skills/<skill-name>/`.
+Each command is a folder with `SKILL.md`. Install by copying each skill folder into the directory your agent runtime scans:
 
-From the repo root:
+| Runtime | Personal install dir | Project-local install dir |
+|---------|----------------------|---------------------------|
+| Cursor | `~/.cursor/skills/<skill-name>/` | `.cursor/skills/<skill-name>/` |
+| Claude Code | `~/.claude/skills/<skill-name>/` | `.claude/skills/<skill-name>/` |
+| Codex | `~/.agents/skills/<skill-name>/` | `.agents/skills/<skill-name>/` |
+| opencode | `~/.config/opencode/skills/<skill-name>/` | `.opencode/skills/<skill-name>/` |
+
+From the repo root, choose one target:
 
 ```bash
+target="$HOME/.cursor/skills"              # Cursor
+# target="$HOME/.claude/skills"            # Claude Code
+# target="$HOME/.agents/skills"            # Codex
+# target="$HOME/.config/opencode/skills"   # opencode
+
 for d in bonk-skills/*/; do
   name=$(basename "$d")
-  mkdir -p "$HOME/.cursor/skills/$name"
-  cp "$d/SKILL.md" "$HOME/.cursor/skills/$name/SKILL.md"
+  mkdir -p "$target/$name"
+  cp -R "$d/." "$target/$name/"
 done
 ```
 
-Overwrite or pick names if a skill id already exists. Project-local install: copy the same folders under `.cursor/skills/` in a repo.
+Overwrite or pick names if a skill id already exists. For project-local installs, set `target` to the matching project directory above (for example `.agents/skills` for Codex).
 
 ## Directory structure
 

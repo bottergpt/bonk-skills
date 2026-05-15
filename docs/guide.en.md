@@ -1,6 +1,6 @@
 # Bonk Skills User Guide (English)
 
-This guide explains how to **install**, **invoke**, and **combine** the **bonk-skills** pack in **Cursor** (and other environments that support Agent Skills).
+This guide explains how to **install**, **invoke**, and **combine** the **bonk-skills** pack in **Cursor**, **Claude Code**, **Codex**, **opencode**, and other environments that support Agent Skills.
 
 ---
 
@@ -14,15 +14,29 @@ The strong language is packaging; the **behavior protocol** (hard bans, output s
 
 ## Installation
 
+Each skill is installed by copying its folder, including `SKILL.md`, into the directory your agent runtime scans.
+
 ### Personal (all projects)
+
+| Runtime | Personal install dir |
+|---------|----------------------|
+| Cursor | `~/.cursor/skills/<name>/` |
+| Claude Code | `~/.claude/skills/<name>/` |
+| Codex | `~/.agents/skills/<name>/` |
+| opencode | `~/.config/opencode/skills/<name>/` |
 
 From the repository root (same level as the top-level `README.md`, containing the `bonk-skills/` directory):
 
 ```bash
+target="$HOME/.cursor/skills"              # Cursor
+# target="$HOME/.claude/skills"            # Claude Code
+# target="$HOME/.agents/skills"            # Codex
+# target="$HOME/.config/opencode/skills"   # opencode
+
 for d in bonk-skills/*/; do
   name=$(basename "$d")
-  mkdir -p "$HOME/.cursor/skills/$name"
-  cp "$d/SKILL.md" "$HOME/.cursor/skills/$name/SKILL.md"
+  mkdir -p "$target/$name"
+  cp -R "$d/." "$target/$name/"
 done
 ```
 
@@ -34,11 +48,18 @@ rm -rf ~/.cursor/skills/asap ~/.cursor/skills/lgtm-not
 
 ### Project-only
 
-Copy the same layout under `.cursor/skills/` in a repo so the team shares one behavior contract.
+Use the matching project-local skills directory so the team shares one behavior contract:
+
+| Runtime | Project-local install dir |
+|---------|---------------------------|
+| Cursor | `.cursor/skills/<name>/` |
+| Claude Code | `.claude/skills/<name>/` |
+| Codex | `.agents/skills/<name>/` |
+| opencode | `.opencode/skills/<name>/` |
 
 **Do not** put custom skills in `~/.cursor/skills-cursor/`; that area is reserved for Cursor’s built-in skills.
 
-After installing, start a fresh **Agent** chat or reload the window so skills are picked up.
+After installing, start a fresh agent session or reload the window so skills are picked up.
 
 ---
 
